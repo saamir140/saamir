@@ -24,23 +24,53 @@ const year = new Date().getUTCFullYear();
 
 // One name for the offer, used everywhere: the 45-Day Growth Sprint.
 // Applying is step 1 of the sprint and is free.
+// Each tab has its own colour and a short purpose, so every tab looks
+// different and says why it exists. [slug, label, href, purpose, tab key]
 const NAV_LINKS = [
-  ["", "Home", "/"],
-  ["process", "The plan", "/process"],
-  ["case-studies", "The work", "/case-studies"],
-  ["about", "About", "/about"],
-  ["apply", "Apply", "/apply"],
+  ["", "Home", "/", "what you get", "home"],
+  ["process", "The plan", "/process", "how it works", "plan"],
+  ["case-studies", "The work", "/case-studies", "results", "work"],
+  ["about", "About", "/about", "who Samir is", "about"],
+  ["apply", "Apply", "/apply", "start now", "apply"],
 ];
 const navFor = (active) =>
   `<header id="nav"><div class="wrap nav"><a class="brand" aria-label="Samir Liaquat — home" href="/">Samir Liaquat</a><button class="toggle" aria-expanded="false" aria-controls="links">Menu</button><nav id="links" aria-label="Main navigation">${NAV_LINKS.map(
-    ([slug, label, href]) =>
-      `<a href="${href}"${slug === active ? ' aria-current="page"' : ""}>${label}</a>`,
+    ([slug, label, href, purpose, tab]) =>
+      `<a href="${href}" class="nav-${tab}"${slug === active ? ' aria-current="page"' : ""}><span class="nav-label">${label}</span><span class="nav-purpose">${purpose}</span></a>`,
   ).join("")}</nav><a class="button sticky-apply" href="/apply" data-place="sticky-header">${intakeOpen ? "Apply now" : '<span class="cta-long">Applications closed</span><span class="cta-short">Closed</span>'}</a></div></header>`;
 const footerFor = (active) =>
   `<footer><div class="wrap foot"><p class="foot-brand">Samir Liaquat</p><p>Samir Liaquat helps online stores find where buyers drop off.</p><nav aria-label="Footer navigation">${NAV_LINKS.map(
-    ([slug, label, href]) =>
-      `<a href="${href}"${slug === active ? ' aria-current="page"' : ""}>${label}</a>`,
+    ([slug, label, href, , tab]) =>
+      `<a href="${href}" class="nav-${tab}"${slug === active ? ' aria-current="page"' : ""}>${label}</a>`,
   ).join("")}</nav><p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></p><p>© ${year} Samir Liaquat</p></div></footer>`;
+
+// One-line purpose strip, shown directly under the header on each of the
+// 5 main pages. Plain words, pre-existing facts only. Pages with no tab
+// (thank-you, privacy, terms, 404) get no strip.
+const PURPOSE = {
+  "": "This page shows what you get in the 45-Day Growth Sprint — $500, 45 days, one strategist.",
+  process:
+    "This page shows how the 45 days work — six steps, four phases, one timeline.",
+  "case-studies":
+    "This page shows the work so far — seven project briefs, with what each number proves and does not prove.",
+  about: "This page says who Samir is and how he works with you.",
+  apply:
+    "This page is where you apply for the 45-Day Growth Sprint — applying is free.",
+};
+// Page accent = the tab colour. The body class switches --accent for the
+// whole page (eyebrow, offer spine, links, purpose strip). Pages with no
+// tab keep the default emerald accent.
+const TAB_CLASS = {
+  "": "tab-home",
+  process: "tab-plan",
+  "case-studies": "tab-work",
+  about: "tab-about",
+  apply: "tab-apply",
+};
+const purposeStrip = (slug) =>
+  PURPOSE[slug]
+    ? `<div class="wrap"><p class="purpose-strip">${PURPOSE[slug]}</p></div>`
+    : "";
 
 // The one primary call to action. Same words, same destination, everywhere.
 // When intake is closed the label says so honestly instead of inviting an application.
@@ -360,7 +390,7 @@ for (const [slug, [title, body]] of Object.entries(pages)) {
         }
       : {}),
   });
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1a2f"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${live && !["404", "apply", "thank-you", "case-studies"].includes(slug) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/assets/share.png"><script type="application/ld+json">${schema}</script><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/script.js"></script></head><body><a href="#main" class="skip">Skip to content</a>${navFor(slug)}<main id="main">${body}</main>${footerFor(slug)}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#0a1a2f"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${live && !["404", "apply", "thank-you", "case-studies"].includes(slug) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/assets/share.png"><script type="application/ld+json">${schema}</script><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/script.js"></script></head><body${TAB_CLASS[slug] ? ` class="${TAB_CLASS[slug]}"` : ""}><a href="#main" class="skip">Skip to content</a>${navFor(slug)}<main id="main">${purposeStrip(slug)}${body}</main>${footerFor(slug)}</body></html>`;
   await writeFile("dist/" + (slug || "index") + ".html", html);
 }
 await writeFile(
