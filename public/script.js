@@ -129,7 +129,7 @@ if (form) {
       status.focus();
     } finally {
       button.disabled = false;
-      button.textContent = "Submit application";
+      button.textContent = "Send application";
     }
   });
 }
