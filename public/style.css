@@ -1,4 +1,4 @@
-/* Samir Liaquat — 45-Day Growth Sprint, v5.
+/* Samir Liaquat — 45-Day Growth Sprint, v7.
    "Deep navy + one colour per tab." Deep navy background, white text,
    one white button per screen, Inter only. Each of the 5 main tabs has
    its own clearly different colour, used in the nav and on the page, with
@@ -236,6 +236,17 @@ main { display: block; }
 
 /* ---- Hero ---- */
 .hero { padding: var(--section-gap) 0; }
+/* Hero portrait: BIG photo at the very top of the home hero only
+   (About keeps its full portrait). 520px square on desktop, full
+   column width on a phone, with a thin ring in the Home tab colour
+   (emerald). Square corners, like the rest of the site — a big circle
+   would look odd at this size, and the source photo is square, so a
+   1:1 crop shows the whole photo with nothing cut off. */
+.hero-portrait { display: block; margin: 0 0 24px; }
+.hero-portrait img { display: block; width: 520px; max-width: 100%; aspect-ratio: 1 / 1; height: auto; border-radius: 0; object-fit: cover; border: 2px solid var(--accent); }
+.hero-portrait figcaption { min-width: 0; }
+.hero-name { font-size: 22px; font-weight: 700; color: var(--ink); margin: 16px 0 2px; }
+.hero-role { font-size: 16px; color: var(--muted); margin: 0; }
 .hero-sub { font-size: 18px; margin-bottom: 24px; }
 .facts {
   display: flex;
@@ -553,6 +564,9 @@ footer {
   .sticky-apply .cta-short { display: inline; }
   .block, .inner { padding-top: var(--section-gap-mobile); padding-bottom: var(--section-gap-mobile); }
   .hero { padding-top: var(--section-gap-mobile); padding-bottom: var(--section-gap-mobile); }
+  .hero-portrait { margin-bottom: 20px; }
+  .hero-portrait img { width: 100%; max-width: 360px; }
+  .hero-name { font-size: 20px; margin-top: 14px; }
   .offer-wrap { padding-bottom: var(--section-gap-mobile); }
   .offer-box { padding: 24px; }
   .offer-box .button { width: 100%; }
