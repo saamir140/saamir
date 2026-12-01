@@ -36,7 +36,7 @@ const funnelCard = (id, content) =>
   `<section id="${id}" class="funnel-card">${content}</section>`;
 const hero = funnelCard(
   "home",
-  `<div class="funnel-opening"><div>${label("45-Day Ecommerce Growth Sprint")}<h1>Find where your store loses buyers.</h1><p>I’m Samir Liaquat. I audit the journey from ad to checkout, fix the priority friction points with you, and test what changes.</p><div class="actions"><a class="button" href="#offer" data-place="hero">See the $500 sprint</a><a class="textlink signal-link" href="#work">Client results</a></div></div>${portrait}</div>`,
+  `<div class="funnel-opening"><div>${label("45-Day Ecommerce Growth Sprint")}<h1>Find where your store loses buyers.</h1><p>I’m Samir Liaquat. I audit the journey from ad to checkout, fix the priority friction points with you, and test what changes.</p><div class="actions"><a class="button" href="#offer" data-place="hero">See the $500 sprint</a><a class="textlink signal-link" href="#work">Client results</a></div><ul class="hero-meta"><li><strong>45 days</strong> one sprint</li><li><strong>$500</strong> full fee</li><li><strong>One</strong> strategist, start to handoff</li></ul></div>${portrait}</div>`,
 );
 const pain = funnelCard(
   "problems",
@@ -312,7 +312,7 @@ for (const [slug, [title, body]] of Object.entries(pages)) {
         }
       : {}),
   });
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#090a0b"><meta name="color-scheme" content="dark"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${live && !["404", "apply", "thank-you", "case-studies"].includes(slug) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/assets/share.png"><script type="application/ld+json">${schema}</script><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/script.js"></script></head><body><a href="#main" class="skip">Skip to content</a>${nav}<main id="main"${slug === "" ? ' class="consulting-funnel"' : ""}>${body}</main>${footer}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#faf8f3"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="${live && !["404", "apply", "thank-you", "case-studies"].includes(slug) ? "index,follow" : "noindex,follow"}"><link rel="canonical" href="${origin + path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${origin}/assets/share.png"><script type="application/ld+json">${schema}</script><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><script defer src="/script.js"></script></head><body><a href="#main" class="skip">Skip to content</a>${nav}<main id="main"${slug === "" ? ' class="consulting-funnel"' : ""}>${body}</main>${footer}</body></html>`;
   await writeFile("dist/" + (slug || "index") + ".html", html);
 }
 await writeFile(
